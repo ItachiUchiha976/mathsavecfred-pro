@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merci pour votre commande : téléchargement du pack</title>
+<meta name="description" content="Confirmation de commande du pack établissement : lien de téléchargement et facture.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="author" content="Fred Soule">
+<link rel="stylesheet" href="style.css">
+<!-- UMAMI : coller ici le script de mesure d'audience (sans cookie) au moment de l'activer. Ne rien mettre d'autre. -->
+</head>
+<body>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+<header class="site">
+<div class="conteneur">
+<a class="marque" href="index.html">MathsAvecFred Pro</a>
+<nav aria-label="Navigation principale"><ul><li><a href="index.html">Le pack</a></li><li><a href="echantillon.html">Échantillon gratuit</a></li><li><a href="licence.html">Licence</a></li></ul></nav>
+</div>
+</header>
+<main id="contenu" class="conteneur">
+<h1>Merci pour votre commande</h1>
+
+<div id="avec-jeton" hidden>
+<p class="chapeau">Votre paiement est enregistré. Le pack est préparé au nom de votre établissement : son nom et son code UAI figurent en pied de chaque page.</p>
+<div class="actions">
+<a class="bouton" id="lien-pack" href="#" data-umami-event="b2b-telechargement">Télécharger le pack (ZIP)</a>
+<a class="bouton secondaire" id="lien-facture" href="#" data-umami-event="b2b-facture">Télécharger la facture (PDF)</a>
+</div>
+<p class="note">La préparation du pack prend quelques secondes au premier téléchargement. Si le paiement vient d'être validé et n'est pas encore confirmé, la page qui s'ouvre se recharge toute seule.</p>
+<div class="encadre">
+<p><strong>Conservez ce lien.</strong> Il reste valable <strong>30 jours</strong> après le paiement et vous pouvez retélécharger le pack pendant ce délai, par exemple pour le transmettre à l'équipe de mathématiques :</p>
+<p class="lien-copie"><a id="lien-texte" href="#">…</a></p>
+</div>
+</div>
+
+<div id="sans-jeton" class="alerte">
+<p>Le lien de cette page est incomplet : le numéro de commande est absent.</p>
+<p>Si vous venez de payer, revenez en arrière dans votre navigateur ou écrivez à <a href="mailto:fred@mathsavecfred-pro.fr">fred@mathsavecfred-pro.fr</a> en indiquant le nom de l'établissement et son code UAI : le lien de téléchargement vous est renvoyé sous 24 h ouvrées.</p>
+</div>
+
+<h2>Et maintenant ?</h2>
+<ul>
+<li>Le ZIP contient <strong>Sujets_eleve.pdf</strong>, <strong>Corriges_professeur.pdf</strong>, <strong>Automatismes.pdf</strong> et <strong>Licence.pdf</strong>.</li>
+<li>La reproduction papier et le dépôt sur l'ENT interne de l'établissement sont autorisés : voir la <a href="licence.html">licence d'établissement</a>.</li>
+<li>Si une erreur est trouvée dans le pack, la version corrigée vous est envoyée gratuitement.</li>
+<li>Une question, une facture à libeller autrement : <a href="mailto:fred@mathsavecfred-pro.fr">fred@mathsavecfred-pro.fr</a>.</li>
+</ul>
+</main>
+<footer class="site">
+<div class="conteneur">
+<ul>
+<li><a href="mentions-legales.html">Mentions légales</a></li>
+<li><a href="cgv.html">CGV</a></li>
+<li><a href="licence.html">Licence d'établissement</a></li>
+<li><a href="confidentialite.html">Confidentialité</a></li>
+<li><a href="desinscription.html">Ne plus recevoir de message</a></li>
+</ul>
+<p>Fred Soule, entrepreneur individuel (EI) — SIREN 840 518 187 — TVA non applicable, art. 293 B du CGI — <a href="mailto:fred@mathsavecfred-pro.fr">fred@mathsavecfred-pro.fr</a></p>
+<p>Ce site n'est ni édité ni validé par une institution. Les sujets proposés sont des entraînements originaux, pas des sujets officiels.</p>
+</div>
+</footer>
+<script>
+// Seul script du site : lit le jeton dans l'adresse (?token=…) et construit les liens. Aucun cookie, aucun envoi.
+(function () {
+  var API = "https://api.tonargentexplique.fr";
+  var t = "";
+  try { t = new URLSearchParams(window.location.search).get("token") || ""; } catch (e) {}
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(t)) return;
+  var pack = API + "/b2b/download/" + t;
+  document.getElementById("lien-pack").href = pack;
+  document.getElementById("lien-facture").href = API + "/b2b/facture/" + t;
+  var l = document.getElementById("lien-texte");
+  l.href = pack;
+  l.textContent = pack;
+  document.getElementById("sans-jeton").hidden = true;
+  document.getElementById("avec-jeton").hidden = false;
+})();
+</script>
+</body>
+</html>
